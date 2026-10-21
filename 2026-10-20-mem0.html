@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mem0 — the memory layer for AI agents — Galileo Research</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --text: #1a1a1a;
+      --text-secondary: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    /* Back link */
+    .back-link {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* Header */
+    .report-header {
+      margin-top: 16px;
+      margin-bottom: 36px;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 20px;
+    }
+
+    .report-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .report-header .subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .report-header .meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .report-header .meta span {
+      margin-right: 16px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section p {
+      margin-bottom: 14px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section ul, .section ol {
+      margin-bottom: 14px;
+      padding-left: 24px;
+    }
+
+    .section li {
+      margin-bottom: 6px;
+    }
+
+    /* Executive Summary box */
+    .exec-summary {
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 32px;
+    }
+
+    .exec-summary h2 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .exec-summary p {
+      margin-bottom: 12px;
+    }
+
+    .exec-summary ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .exec-summary li {
+      margin-bottom: 4px;
+    }
+
+    .exec-summary .bottom-line {
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    /* Sub-headers within sections */
+    .section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+
+    .section h3:first-child {
+      margin-top: 0;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      font-size: 14px;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--bg-secondary);
+    }
+
+    /* Callout boxes */
+    .callout {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .callout.warning {
+      border-left: 3px solid #f59e0b;
+    }
+
+    .callout.insight {
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Citations */
+    .cite {
+      font-size: 10px;
+      color: var(--accent);
+      vertical-align: super;
+      cursor: pointer;
+      text-decoration: none;
+      margin-left: 1px;
+    }
+
+    .cite:hover {
+      text-decoration: underline;
+    }
+
+    /* Sources Section */
+    .sources {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 40px;
+    }
+
+    .sources h2 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .sources ol {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-left: 24px;
+    }
+
+    .sources li {
+      margin-bottom: 8px;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    .source-pub {
+      font-style: italic;
+    }
+
+    /* Footer */
+    .generated {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Second/third order effect markers */
+    .order-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .order-tag.first { background: #dbeafe; color: #1d4ed8; }
+    .order-tag.second { background: #fef3c7; color: #92400e; }
+    .order-tag.third { background: #fce7f3; color: #9d174d; }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      .report-header h1 { font-size: 24px; }
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 6px 8px; }
+    }
+  
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin:30px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+p,li{font-size:15.5px;margin-bottom:8px} ul,ol{padding-left:22px;margin-bottom:8px} a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px} th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--border)} th{font-size:12px;color:var(--text-secondary);font-weight:600}
+.st{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}.ok{background:#dcfce7;color:#166534}.mid{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}
+.callout{background:#fff7ed;border-left:3px solid #f59e0b;padding:10px 14px;font-size:14px;margin:8px 0 16px;border-radius:4px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}</style>
+</head>
+<body>
+<div class="container">
+<a class="back-link" href="index.html">← All reports</a>
+<div class="report-header"><h1>Mem0 — the memory layer for AI agents</h1><div class="subtitle">Short brief · Kindred Ventures AI-agents panel, SF</div><div class="meta"><span><strong>For:</strong> Jack / Tomales Bay Capital · <strong>Date:</strong> October 20, 2026</span><span><strong>Context:</strong> CTO Deshraj Yadav on Kindred Ventures (Steve Jang) panel in SF today on AI agents.</span></div></div>
+<h2>What They Do</h2>
+<p>Mem0 is the memory infrastructure layer for AI agents — a model-agnostic API that lets developers store, retrieve, and evolve user memory across apps, sessions, and LLMs. Agents stop starting from scratch. The pitch: memory becomes as standard as a database.</p>
+<h2>What Needs to Be True</h2>
+<table><thead><tr><th>Assumption</th><th>Status</th><th>Reason</th></tr></thead><tbody><tr><td>Agents become the dominant software interface, creating massive memory demand</td><td><span class="st ok">Looks likely</span></td><td>Every major lab and cloud is betting on this; agentic frameworks already exploding</td></tr><tr><td>Big labs keep memory siloed, leaving room for a neutral layer</td><td><span class="st mid">Unclear</span></td><td>OpenAI/Anthropic have incentive to lock in memory — but enterprise buyers may demand portability</td></tr><tr><td>Developers converting to paid at meaningful rates</td><td><span class="st mid">Unclear</span></td><td>200K devs, 186M API calls/mo — but revenue is undisclosed; OSS-to-paid conversion is hard</td></tr><tr><td>AWS partnership signals hyperscaler buy-in (not a one-off)</td><td><span class="st ok">Looks likely</span></td><td>Named exclusive memory provider for AWS Agent SDK — strong signal; more conversations implied</td></tr><tr><td>A ~20-person team can scale the infrastructure before a better-funded competitor closes the gap</td><td><span class="st bad">At risk</span></td><td>Letta (Felicis), OpenAI and Google are all in the space, so there's little room for execution mistakes (team size per LinkedIn, ~20)</td></tr></tbody></table>
+<h2>Founders</h2>
+<ul><li><strong>Taranjeet Singh</strong> (CEO) — Ex-Paytm, Khatabook; built one of the first GPT app stores (1M+ users). Seventh company.</li><li><strong>Deshraj Yadav</strong> (CTO) — Created EvalAI at Georgia Tech; led AI Platform at Tesla Autopilot/FSD.</li></ul>
+<p><em>Sources: <a href="https://mem0.ai/about-us">mem0.ai/about-us</a>, <a href="https://techcrunch.com/2025/10/28/mem0-raises-24m-from-yc-peak-xv-and-basis-set-to-build-the-memory-layer-for-ai-apps/">TechCrunch Oct 2025</a></em></p>
+<h2>Funding</h2>
+<p><strong>$24M total</strong> (announced Oct 2025): $3.9M seed led by <strong>Kindred Ventures</strong>, $20M Series A led by <strong>Basis Set Ventures</strong>. Also: YC (S24), Peak XV, GitHub Fund. Angels include Dharmesh Shah (HubSpot), Olivier Pomel (Datadog), Thomas Dohmke (ex-CEO GitHub).</p>
+<h2>Traction</h2>
+<ul><li>200K+ developers on cloud platform; 66K+ GitHub stars <em>(company-reported, Oct 2026)</em></li><li>API calls: 35M in Q1 2025 → 186M in Q3 2025 (~30% MoM) <em>(TechCrunch)</em></li><li>13M+ Python package downloads; 486+ research citations</li><li><strong>Exclusive memory provider for AWS Agent SDK</strong> — biggest third-party validation</li><li>Revenue undisclosed. SOC 2, HIPAA, GDPR compliant.</li></ul>
+<h2>Competitors</h2>
+<p>Letta (Felicis-backed, UC Berkeley), Zep, Supermemory, and first-party memory from OpenAI/Anthropic/Google. Mem0's edge: neutral, portable, open-source-first across any LLM/framework.</p>
+<h2>Questions for Deshraj</h2>
+<ol><li><strong>AWS exclusivity:</strong> What did that eval look like, and are other hyperscalers in conversation? Is this a template or a one-off?</li><li><strong>Business model:</strong> OSS-to-paid conversion rate and revenue split between self-serve vs. enterprise?</li><li><strong>Lab threat:</strong> If OpenAI ships portable memory, what's your actual moat — is it the data flywheel, the neutral positioning, or something else?</li></ol>
+<p><em>Sources: <a href="https://mem0.ai/about-us">mem0.ai/about-us</a> · <a href="https://techcrunch.com/2025/10/28/mem0-raises-24m-from-yc-peak-xv-and-basis-set-to-build-the-memory-layer-for-ai-apps/">TechCrunch</a> · <a href="https://kindredventures.com/announcement/mem0-building-the-memory-infrastructure-for-personalized-ai/">Kindred Ventures</a> · <a href="https://www.prnewswire.com/news-releases/mem0-raises-24m-series-a-to-build-memory-layer-for-ai-agents-302597157.html">PR Newswire</a>. Usage/star figures are company-reported or from TechCrunch citing company data — directional only.</em></p>
+</div>
+</body>
+</html>

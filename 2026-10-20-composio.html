@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composio — agent tool integration &amp; skills layer — Galileo Research</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --text: #1a1a1a;
+      --text-secondary: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    /* Back link */
+    .back-link {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* Header */
+    .report-header {
+      margin-top: 16px;
+      margin-bottom: 36px;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 20px;
+    }
+
+    .report-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .report-header .subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .report-header .meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .report-header .meta span {
+      margin-right: 16px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section p {
+      margin-bottom: 14px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section ul, .section ol {
+      margin-bottom: 14px;
+      padding-left: 24px;
+    }
+
+    .section li {
+      margin-bottom: 6px;
+    }
+
+    /* Executive Summary box */
+    .exec-summary {
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 32px;
+    }
+
+    .exec-summary h2 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .exec-summary p {
+      margin-bottom: 12px;
+    }
+
+    .exec-summary ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .exec-summary li {
+      margin-bottom: 4px;
+    }
+
+    .exec-summary .bottom-line {
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    /* Sub-headers within sections */
+    .section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+
+    .section h3:first-child {
+      margin-top: 0;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      font-size: 14px;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--bg-secondary);
+    }
+
+    /* Callout boxes */
+    .callout {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .callout.warning {
+      border-left: 3px solid #f59e0b;
+    }
+
+    .callout.insight {
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Citations */
+    .cite {
+      font-size: 10px;
+      color: var(--accent);
+      vertical-align: super;
+      cursor: pointer;
+      text-decoration: none;
+      margin-left: 1px;
+    }
+
+    .cite:hover {
+      text-decoration: underline;
+    }
+
+    /* Sources Section */
+    .sources {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 40px;
+    }
+
+    .sources h2 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .sources ol {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-left: 24px;
+    }
+
+    .sources li {
+      margin-bottom: 8px;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    .source-pub {
+      font-style: italic;
+    }
+
+    /* Footer */
+    .generated {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Second/third order effect markers */
+    .order-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .order-tag.first { background: #dbeafe; color: #1d4ed8; }
+    .order-tag.second { background: #fef3c7; color: #92400e; }
+    .order-tag.third { background: #fce7f3; color: #9d174d; }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      .report-header h1 { font-size: 24px; }
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 6px 8px; }
+    }
+  
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin:30px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+p,li{font-size:15.5px;margin-bottom:8px} ul,ol{padding-left:22px;margin-bottom:8px} a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px} th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--border)} th{font-size:12px;color:var(--text-secondary);font-weight:600}
+.st{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}.ok{background:#dcfce7;color:#166534}.mid{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}
+.callout{background:#fff7ed;border-left:3px solid #f59e0b;padding:10px 14px;font-size:14px;margin:8px 0 16px;border-radius:4px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}</style>
+</head>
+<body>
+<div class="container">
+<a class="back-link" href="index.html">← All reports</a>
+<div class="report-header"><h1>Composio — agent tool integration &amp; skills layer</h1><div class="subtitle">Short brief · Kindred Ventures AI-agents panel, SF</div><div class="meta"><span><strong>Date:</strong> 2026-10-20 · <strong>Occasion:</strong> Kindred Ventures (Steve Jang) panel, SF</span><span><strong>Prepared for:</strong> Jack, Tomales Bay Capital</span></div></div>
+<h2>What They Do</h2>
+<p>AI agent tool-integration and learning-infrastructure platform. Gives agents secure, authenticated access to 1,500+ apps (Gmail, GitHub, Salesforce, Slack, etc.) and builds a shared "skill layer" so agents accumulate practical knowledge across deployments — improving from experience rather than starting from scratch. <a href="https://composio.dev">(composio.dev)</a></p>
+<h2>What Needs to Be True</h2>
+<table><thead><tr><th>Assumption</th><th>Status</th><th>Reason</th></tr></thead><tbody><tr><td>Agents become a primary enterprise software interface (not just demos)</td><td><span class="st ok">Looks likely</span></td><td>Fortune 500 deployment is lagging but direction is clear; named customers (Glean, Zoom, AWS) suggest early pull</td></tr><tr><td>The integration/auth layer stays independent of frontier labs</td><td><span class="st bad">At risk</span></td><td>OpenAI, Anthropic, and Google are all building native tool-calling and MCP support; platform squeeze is the core bear case</td></tr><tr><td>Shared agent "skills" create a real, defensible network effect</td><td><span class="st mid">Unclear</span></td><td>The thesis is novel and compelling but unproven at scale; needs evidence of cross-customer knowledge transfer without data leakage</td></tr><tr><td>Enterprises trust a third party with write access to production SaaS</td><td><span class="st mid">Unclear</span></td><td>Security/compliance scrutiny on agentic write actions is real; permissioning layer helps but enterprise procurement friction is high</td></tr><tr><td>Developer-led adoption converts to enterprise ARR</td><td><span class="st ok">Looks likely</span></td><td>100K+ devs, 200+ paying customers, 7-figure ARR already — early cohort data is the key unknown</td></tr></tbody></table>
+<h2>Founders</h2>
+<p><strong>Soham Ganatra</strong> (CEO) — IIT Bombay CS, co-founded Cogno AI, Founding Engineer at Bureau. <strong>Karan Vaidya</strong> (co-founder, technical). Founded 2023, YC W24. Forbes India 30 Under 30 2026. <a href="https://www.forbesindia.com/article/30-under-30-2026/soham-ganatra-making-machines-that-learn-from-mistakes/2990590/1">(Forbes India)</a></p>
+<h2>Funding</h2>
+<ul><li><strong>Seed:</strong> ~$4M, 2024 — Elevation Capital, Together Fund</li><li><strong>Series A:</strong> $25M, July 2025 — Lightspeed (Raviraj Jain); angels include Guillermo Rauch (Vercel CEO), Dharmesh Shah (HubSpot CTO), Gokul Rajaram, Yohei Nakajima (Agent Fund)</li><li><strong>Total: $29M</strong> <a href="https://www.prnewswire.com/news-releases/composio-raises-29m-to-solve-ais-learning-problem-building-skills-that-actually-improve-over-time-302510684.html">(PR Newswire)</a></li></ul>
+<h2>Traction</h2>
+<p>100K+ developers, 200+ paying customers (Glean, Zoom, AWS, Google, Wix, Nous Research), 7-figure ARR, ~30K GitHub stars, millions of API calls/day. <a href="https://www.prnewswire.com/news-releases/composio-raises-29m-to-solve-ais-learning-problem-building-skills-that-actually-improve-over-time-302510684.html">(PR Newswire)</a></p>
+<h2>Competitors</h2>
+<p>Nango (auth-first), Arcade (MCP-native), Pipedream (workflow-first), Paragon (embedded SaaS), Merge (unified vertical APIs). The real competitor is OpenAI/Anthropic building this layer natively.</p>
+<h2>3 Questions for Soham</h2>
+<ol><li><strong>Learning layer proof:</strong> <em>"Show me a concrete case where agent skills improved measurably across customers — what's the feedback signal and how do you prevent data leakage across tenants?"</em></li><li><strong>Platform risk:</strong> <em>"Where's the line the frontier labs won't cross? Is Composio a co-op or a collision course with OpenAI and Anthropic's native tool layers?"</em></li><li><strong>Cohort health:</strong> <em>"Are early customers expanding, and what's driving it — seat count, usage volume, or new workflows?"</em></li></ol>
+<p><em>Sources: <a href="https://composio.dev">composio.dev</a>, <a href="https://www.prnewswire.com/news-releases/composio-raises-29m-to-solve-ais-learning-problem-building-skills-that-actually-improve-over-time-302510684.html">PR Newswire</a>, <a href="https://www.forbesindia.com/article/30-under-30-2026/soham-ganatra-making-machines-that-learn-from-mistakes/2990590/1">Forbes India</a>. Traction figures from company press release + third-party aggregators — directional, not audited.</em></p>
+</div>
+</body>
+</html>
