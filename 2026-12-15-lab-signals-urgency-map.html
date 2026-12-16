@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where the Labs Are Going — and What They Can’t Build — Galileo Research</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --text: #1a1a1a;
+      --text-secondary: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    /* Back link */
+    .back-link {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* Header */
+    .report-header {
+      margin-top: 16px;
+      margin-bottom: 36px;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 20px;
+    }
+
+    .report-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .report-header .subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .report-header .meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .report-header .meta span {
+      margin-right: 16px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section p {
+      margin-bottom: 14px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section ul, .section ol {
+      margin-bottom: 14px;
+      padding-left: 24px;
+    }
+
+    .section li {
+      margin-bottom: 6px;
+    }
+
+    /* Executive Summary box */
+    .exec-summary {
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 32px;
+    }
+
+    .exec-summary h2 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .exec-summary p {
+      margin-bottom: 12px;
+    }
+
+    .exec-summary ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .exec-summary li {
+      margin-bottom: 4px;
+    }
+
+    .exec-summary .bottom-line {
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    /* Sub-headers within sections */
+    .section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+
+    .section h3:first-child {
+      margin-top: 0;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      font-size: 14px;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--bg-secondary);
+    }
+
+    /* Callout boxes */
+    .callout {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .callout.warning {
+      border-left: 3px solid #f59e0b;
+    }
+
+    .callout.insight {
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Citations */
+    .cite {
+      font-size: 10px;
+      color: var(--accent);
+      vertical-align: super;
+      cursor: pointer;
+      text-decoration: none;
+      margin-left: 1px;
+    }
+
+    .cite:hover {
+      text-decoration: underline;
+    }
+
+    /* Sources Section */
+    .sources {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 40px;
+    }
+
+    .sources h2 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .sources ol {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-left: 24px;
+    }
+
+    .sources li {
+      margin-bottom: 8px;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    .source-pub {
+      font-style: italic;
+    }
+
+    /* Footer */
+    .generated {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Second/third order effect markers */
+    .order-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .order-tag.first { background: #dbeafe; color: #1d4ed8; }
+    .order-tag.second { background: #fef3c7; color: #92400e; }
+    .order-tag.third { background: #fce7f3; color: #9d174d; }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      .report-header h1 { font-size: 24px; }
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 6px 8px; }
+    }
+    .urg{font-weight:700} .muted{color:var(--text-secondary);font-size:13px} .data-table td{vertical-align:top}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← All Reports</a>
+
+    <header class="report-header">
+      <h1>Where the Labs Are Going — and What They Can’t Build</h1>
+      <p class="subtitle">An urgency map for seed investors, from the hiring, acquisitions and supply chains of frontier AI labs</p>
+      <div class="meta">
+        <span>📅 December 15, 2026</span>
+        <span>🔭 Galileo Research</span>
+      </div>
+    </header>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <div class="exec-summary">
+      <h2>Executive Summary</h2>
+      <p>We pulled the full job boards of Anthropic (720 roles), OpenAI (902) and Google DeepMind (131) on December 15<a class="cite" href="#s1">[1]</a><a class="cite" href="#s2">[2]</a><a class="cite" href="#s3">[3]</a>, added hiring data from Figure, Lila Sciences, Isomorphic and a dozen other labs, and cross-checked against 2026 acquisitions, launches and supply-chain data.</p>
+<ul>
+<li><b>Labs are vertically integrating into everything that sells cognition:</b> legal, financial research, consulting, physical engineering, science workbenches, coding, cyber, and enterprise deployment itself. Treat these as lab territory.</li>
+<li><b>Their hiring shows what they cannot make cheap:</b> electrons and grid equipment, permission to build, physical execution (drug manufacturing, robot data), and trust in agents and in the assistant as a storefront.</li>
+<li><b>Most urgent (act in the next 6–12 months):</b> speed-to-power software and integration, siting and social licence, and the measurement and commerce plumbing for ads and checkout inside AI assistants.</li>
+<li><b>Build position (12–24 months):</b> drug-development execution (CMC and analytical release for small-population medicines), hard robotics data, and narrow agent-identity primitives.</li>
+</ul>
+<p class="bottom-line">Bottom line: the money is moving from thinking to permission and atoms. Prefer asset-light software that sits on a physical bottleneck over the hardware itself, because physical bottlenecks flip to gluts fastest if the AI capex cycle turns.</p>
+
+    </div>
+
+    <!-- MAIN CONTENT SECTIONS -->
+    
+<div class="section">
+<div class="section-title">1. What the labs are taking</div>
+<p>OpenAI now runs a Verticals organisation in which <i>"each vertical operates much like a startup inside OpenAI"</i>, naming law, financial services and physical engineering<a class="cite" href="#s4">[4]</a>. It has founding teams for physical engineering (mechanical and electrical design through simulation)<a class="cite" href="#s5">[5]</a> and for "Codex for Finance" aimed at bankers, analysts and investors<a class="cite" href="#s6">[6]</a>. It launched Astra for Law in September<a class="cite" href="#s7">[7]</a>, bought Orchestra Bio to feed its Rosalind life-sciences model and workbench<a class="cite" href="#s8">[8]</a>, and its Deployment Company bought Tomoro and then Northslope to add forward-deployed engineers<a class="cite" href="#s9">[9]</a>. Anthropic launched an enterprise AI services firm with Blackstone, Hellman &amp; Friedman and Goldman Sachs<a class="cite" href="#s10">[10]</a>, is building its own wet labs<a class="cite" href="#s11">[11]</a> and custom silicon<a class="cite" href="#s12">[12]</a>, and is hiring a corporate development lead to buy AI-native life-sciences companies<a class="cite" href="#s13">[13]</a>.</p>
+<table class="data-table">
+<tr><th>Category</th><th>Who is building it</th><th>Read</th></tr>
+<tr><td>Coding and general agents</td><td>All three labs</td><td>Avoid unless distribution-led</td></tr>
+<tr><td>Legal, financial research, consulting</td><td>OpenAI Verticals; Astra for Law</td><td>Labs act as a platform for leaders (Harvey and Legora build on Astra), but squeeze single-workflow tools</td></tr>
+<tr><td>AI for mechanical and electrical engineering</td><td>OpenAI founding team; Anthropic supports startups<a class="cite" href="#s14">[14]</a></td><td>Contested, so downgrade</td></tr>
+<tr><td>Science workbenches, AI drug-discovery platforms</td><td>Claude Science, Rosalind Workbench, Lila, Periodic<a class="cite" href="#s15">[15]</a><a class="cite" href="#s16">[16]</a></td><td>Avoid the workbench; the execution layer stays open (§3)</td></tr>
+<tr><td>Enterprise deployment / FDE</td><td>OpenAI Deployment Co.; Anthropic PE joint venture</td><td>A PE roll-up game<a class="cite" href="#s17">[17]</a>, not seed</td></tr>
+<tr><td>Frontier cyber and bio capability</td><td>Gated "access programs"<a class="cite" href="#s18">[18]</a></td><td>Labs control access, so build around it, not on it</td></tr>
+<tr><td>Automated AI research</td><td>OpenAI RSI team<a class="cite" href="#s19">[19]</a>; DeepMind</td><td>Lab-internal</td></tr>
+</table>
+</div>
+
+<div class="section">
+<div class="section-title">2. The urgency map</div>
+<p class="muted">Urgency combines how binding the bottleneck is today, how soon the window closes, and whether a seed fund can still enter. Lab risk is the chance a lab builds the product itself.</p>
+<table class="data-table">
+<tr><th>#</th><th>Area</th><th>Urgency</th><th>Window</th><th>Lab risk</th><th>Crowding</th></tr>
+<tr><td>1</td><td><b>Speed-to-power</b>: interconnection, behind-the-meter integration, equipment ramp, flexible load</td><td class="urg">5</td><td>2026–28</td><td>Low (labs are buyers)</td><td>Medium</td></tr>
+<tr><td>2</td><td><b>Social licence and siting</b>: powered-land diligence, permitting, ratepayer accounting, trades workforce</td><td class="urg">5</td><td>Now–2028</td><td>Low</td><td>Low</td></tr>
+<tr><td>3</td><td><b>The assistant as a storefront</b>: conversational-ad measurement, agent-ready catalogs and checkout, agent-payment fraud</td><td class="urg">4</td><td>~12 months (standards forming)</td><td>Medium</td><td>Medium (high for AEO dashboards)</td></tr>
+<tr><td>4</td><td><b>Drug-development execution</b>: CMC and analytical release, small-batch genetic medicines</td><td class="urg">4</td><td>2026–30</td><td>Low (execution) / high (workbench)</td><td>Low at the tool layer</td></tr>
+<tr><td>5</td><td><b>Agent trust</b>: identity, audit and liability for agent actions</td><td class="urg">4</td><td>Now–18 months</td><td>Medium</td><td>High at growth stage</td></tr>
+<tr><td>6</td><td><b>Hard robotics data and fleet operations</b></td><td class="urg">3–4</td><td>Now–2027</td><td>Medium (OEMs collect in-house)</td><td>Medium</td></tr>
+<tr><td>7</td><td><b>Optics</b>: InP lasers, CPO assembly and test, allied supply</td><td class="urg">4</td><td>Through H2 2027</td><td>Low</td><td>High</td></tr>
+</table>
+</div>
+
+<div class="section">
+<div class="section-title">3. The top four</div>
+
+<h3>1 · Speed-to-power</h3>
+<p><b>Evidence.</b> GE Vernova's gas-turbine backlog and slot reservations reached 122 GW in Q3, and it guides to at least 130 GW by year-end<a class="cite" href="#s20">[20]</a>. Wood Mackenzie's survey put power-transformer lead times at about 128 weeks, and 144 for generator step-up units<a class="cite" href="#s21">[21]</a>. Developers are routing around the grid: BNEF tracks 181 GW of proposed on-site gas for data centers, about 90% of it in the US<a class="cite" href="#s22">[22]</a>. Anthropic is hiring engineers to stand on supplier factory floors because it is <i>"bringing data center capacity online at a pace the equipment industry has rarely been asked to match"</i><a class="cite" href="#s23">[23]</a>. It says much of its power and cooling kit is <i>"new to the market, new to the supplier, or being built at a volume the supplier has never shipped"</i><a class="cite" href="#s24">[24]</a>. OpenAI posted a microgrid controls engineer on December 7<a class="cite" href="#s25">[25]</a>.</p>
+<p><span class="order-tag second">2nd</span>On-site gas swaps a grid queue for air permits and fuel exposure. BNEF expects data center gas plants to lift US power-sector emissions by about 10%<a class="cite" href="#s26">[26]</a>, and Anthropic is now hiring to hedge power and gas prices<a class="cite" href="#s27">[27]</a>. <span class="order-tag third">3rd</span>Labs are turning into energy companies (PPAs<a class="cite" href="#s28">[28]</a>, hedging, microgrids), which creates demand for energy-risk, flexible-load and power-electronics software sold to buyers who have never needed it.</p>
+<p><b>Seed angles:</b> interconnection-study automation (Piq<a class="cite" href="#s29">[29]</a>), grid-constraint software (Soma<a class="cite" href="#s30">[30]</a>), utility flexibility programmes (Mercury<a class="cite" href="#s31">[31]</a>), supplier ramp and QA tooling, and grid-forming and solid-state power electronics. <b>Against:</b> GE, Siemens and the hyperscalers capture most of the value; slot reservations can be cancelled; new turbine and transformer capacity lands in 2027–29.</p>
+
+<h3>2 · Social licence and siting</h3>
+<p><b>Evidence.</b> Data Center Watch counted about $130B of projects blocked or delayed in Q1 2026 and $68B in Q2<a class="cite" href="#s32">[32]</a><a class="cite" href="#s33">[33]</a>. Loudoun County passed a 12-month moratorium and Ottawa, Kansas a 10-year one<a class="cite" href="#s34">[34]</a>. PJM's 2028/29 capacity auction cleared at its FERC-approved $325/MW-day cap<a class="cite" href="#s35">[35]</a>. Both labs now staff this problem directly. Anthropic has community-engagement managers for eight regions, and the role is <i>"not a communications role or a government affairs role"</i><a class="cite" href="#s36">[36]</a>; it also pledged to cover the full consumer price increase its data centers cause<a class="cite" href="#s37">[37]</a>. OpenAI's site team works to <i>"convert powered-land opportunities into executable infrastructure options"</i><a class="cite" href="#s38">[38]</a> and is funding local trades training<a class="cite" href="#s39">[39]</a>. Shortages of electricians and grid workers are well documented<a class="cite" href="#s40">[40]</a><a class="cite" href="#s41">[41]</a>.</p>
+<p><span class="order-tag second">2nd</span>Pledges to protect ratepayers turn politics into cost, so every megawatt carries a community and ratepayer line item that someone has to measure and report. <span class="order-tag third">3rd</span>Siting moves to friendlier jurisdictions and abroad (Anthropic is hiring for Canada, the UK and Australia), which favours cross-border diligence and permitting tools.</p>
+<p><b>Seed angles:</b> powered-land diligence data, permitting automation, community-benefit and ratepayer accounting, and trades training and staffing. <b>Against:</b> federal pre-emption or a capex slowdown would ease the pressure; much of this is low-ACV services work.</p>
+
+<h3>3 · The assistant as a storefront</h3>
+<p><b>Evidence.</b> OpenAI's ads team is defining formats where <i>"your challenge is not to transplant familiar ad units into a chatbot"</i><a class="cite" href="#s42">[42]</a>. Shopify supports both OpenAI's and Google's agentic-commerce protocols<a class="cite" href="#s43">[43]</a>. Measurement of agent and assistant ads has no standard yet<a class="cite" href="#s44">[44]</a>.</p>
+<p><span class="order-tag second">2nd</span>Spending that moves from search to answers needs new attribution, because there are no clicks, cookies or landing pages. <span class="order-tag third">3rd</span>Agent-initiated purchases create a new fraud, returns and liability surface for merchants and payment networks.</p>
+<p><b>Seed angles:</b> incrementality and measurement for conversational ads, catalog and checkout middleware for mid-market merchants, and agent-payment risk. <b>Against:</b> AEO monitoring dashboards are already crowded, with well-funded leaders<a class="cite" href="#s45">[45]</a>, and a lab could publish its own measurement API.</p>
+
+<h3>4 · Drug-development execution</h3>
+<p><b>Evidence.</b> Anthropic's genetic-medicine CMC lead role states that <i>"much of today's CMC practice was built for products made at scale for large populations"</i><a class="cite" href="#s46">[46]</a>. The FDA's Rare Disease Evidence Principles<a class="cite" href="#s47">[47]</a> and the proposed "plausible mechanism" pathway for bespoke therapies<a class="cite" href="#s48">[48]</a> lower the evidence bar for very small populations. AAV makers report that the constraint is analytical release and process expertise, not tank capacity<a class="cite" href="#s49">[49]</a>. Discovery capital is plentiful: Periodic raised a $300M seed<a class="cite" href="#s15">[15]</a>, and Lila was reported at about $2B in Series B talks<a class="cite" href="#s16">[16]</a>.</p>
+<p><span class="order-tag second">2nd</span>Cheap candidates plus easier small-population approvals shift the bottleneck to making and releasing many small batches. <span class="order-tag third">3rd</span>Platform processes reused across products start to matter more than individual molecules.</p>
+<p><b>Seed angles:</b> automated analytical release, AI-native CMC software, and small-batch genetic-medicine manufacturing. <b>Against:</b> standard CRO capacity is ample, the regulatory pathways are new and could be reversed, and cloud labs have historically struggled.</p>
+
+<h3>Briefly: 5–7</h3>
+<p><b>Agent trust.</b> Funding is heavy: a reported $6.6B into AI-agent security<a class="cite" href="#s50">[50]</a>, and Runlayer raised at $850M<a class="cite" href="#s51">[51]</a>. NSA and CISA have issued MCP guidance<a class="cite" href="#s52">[52]</a>, and OpenAI bought Promptfoo<a class="cite" href="#s53">[53]</a>. The remaining seed room is narrow primitives: agent credentials, action audit, and agent liability and insurance. <b>Robotics data.</b> OpenAI is designing its own actuators, motors and battery packs<a class="cite" href="#s54">[54]</a>, and DeepMind is hiring for robotics data quality<a class="cite" href="#s3">[3]</a>. Teleop prices for simple tasks fell about 60% in two years (single industry source)<a class="cite" href="#s55">[55]</a>, so the value is in dexterous, tactile and long-horizon data and in fleet operations<a class="cite" href="#s56">[56]</a>. <b>Optics.</b> Datacom optical component revenue doubled to $7.7B in 1Q26<a class="cite" href="#s57">[57]</a>, Nomura sees the 1.6T DSP gap lasting through H2 2027<a class="cite" href="#s58">[58]</a>, and the FCC banned new Chinese optical modules<a class="cite" href="#s59">[59]</a>. OpenAI is hiring for optics sourcing<a class="cite" href="#s60">[60]</a>. The opportunity is real but crowded and capital-heavy.</p>
+</div>
+
+<div class="section">
+<div class="section-title">4. The chain in one view</div>
+<p><span class="order-tag first">1st</span>Labs make analysis, code and hypotheses cheap, then sell them directly. <span class="order-tag second">2nd</span>Their spending moves to what cannot be emailed: grid equipment, megawatts, permits, molecules and trusted agents. Hiring shows it: OpenAI has 33 hardware, 30 compute and 16 robotics openings<a class="cite" href="#s2">[2]</a>. <span class="order-tag third">3rd</span>Those bottlenecks create political and financial exposure (ratepayers, emissions, commodity prices, agent liability), and a new tool market forms around managing it.</p>
+<div class="callout warning"><b>The main risk.</b> If AI capex slows, turbines, transformers and optics ordered against reservations become gluts quickly. Software that sits on top of a bottleneck (scheduling, diligence, measurement, compliance) loses less than hardware that is the bottleneck.</div>
+</div>
+
+<div class="section">
+<div class="section-title">5. What to watch</div>
+<ul>
+<li>Lab job boards each month: new OpenAI Verticals teams, and Anthropic access programmes moving into new domains.</li>
+<li>GE Vernova slot reservations and transformer lead times. Two quarters of decline means the power thesis is late.</li>
+<li>Data Center Watch quarterly totals and the PJM auction. If both keep rising, the siting thesis strengthens.</li>
+<li>Whether OpenAI or Google publishes ad-measurement APIs. If they do, drop the measurement-startup thesis.</li>
+<li>First approvals under RDEP and the plausible-mechanism pathway.</li>
+</ul>
+<p class="muted">Caveats: theme counts use keyword matching on job titles (±20%). Several labs' boards could not be fetched in full, so their counts are third-party estimates. Job posts show intent, not shipped products. Single-source figures are marked.</p>
+</div>
+
+    <!-- SOURCES -->
+    <div class="sources">
+      <h2>Sources</h2>
+      <ol>
+        <li id="s1">Anthropic job board (Greenhouse API), 720 open roles, pulled 2026-12-15 — <a href="https://boards-api.greenhouse.io/v1/boards/anthropic/jobs">https://boards-api.greenhouse.io/v1/boards/anthropic/jobs</a></li>
+<li id="s2">OpenAI job board (Ashby API), 902 open roles, pulled 2026-12-15 — <a href="https://api.ashbyhq.com/posting-api/job-board/openai">https://api.ashbyhq.com/posting-api/job-board/openai</a></li>
+<li id="s3">Google Careers, DeepMind-tagged roles (131), pulled 2026-12-15 — <a href="https://www.google.com/about/careers/applications/jobs/results/?company=DeepMind">https://www.google.com/about/careers/applications/jobs/results/?company=DeepMind</a></li>
+<li id="s4">OpenAI — Founding Engineer, Verticals (2026-12-14) — <a href="https://jobs.ashbyhq.com/openai/9e1a3c73-62bc-41b6-a485-7779dc8cc176">https://jobs.ashbyhq.com/openai/9e1a3c73-62bc-41b6-a485-7779dc8cc176</a></li>
+<li id="s5">OpenAI — Founding Software Engineer, Physical Engineering (2026-10-26) — <a href="https://jobs.ashbyhq.com/openai/2c646ef9-6f93-4124-9d51-964d2c5aa783">https://jobs.ashbyhq.com/openai/2c646ef9-6f93-4124-9d51-964d2c5aa783</a></li>
+<li id="s6">OpenAI — Backend Software Engineer, Codex for Finance (2026-08-11) — <a href="https://jobs.ashbyhq.com/openai/a23bd45a-e192-460d-bd34-a0f6c4bc6865">https://jobs.ashbyhq.com/openai/a23bd45a-e192-460d-bd34-a0f6c4bc6865</a></li>
+<li id="s7">Reuters, OpenAI launches legal-focused AI platform, 2026-09-17 — <a href="https://www.reuters.com/legal/litigation/openai-launches-legal-focused-ai-platform-escalating-race-law-firm-users-2026-09-17">https://www.reuters.com/legal/litigation/openai-launches-legal-focused-ai-platform-escalating-race-law-firm-users-2026-09-17</a></li>
+<li id="s8">TechCrunch, OpenAI acquires Orchestra Bio for Rosalind, 2026-10-20 — <a href="https://techcrunch.com/2026/10/20/openai-acquires-startup-orchestra-bio%E2%81%A0-to-beef-up-its-biotech-business/">https://techcrunch.com/2026/10/20/openai-acquires-startup-orchestra-bio%E2%81%A0-to-beef-up-its-biotech-business/</a></li>
+<li id="s9">Axios, OpenAI Deployment Company to acquire Northslope, 2026-07-08 — <a href="https://www.axios.com/2026/07/08/openai-deployment-company-northslope-acquisition">https://www.axios.com/2026/07/08/openai-deployment-company-northslope-acquisition</a></li>
+<li id="s10">Blackstone, Anthropic partners with Blackstone, H&amp;F and Goldman Sachs to launch enterprise AI services firm, 2026-05-04 — <a href="https://www.blackstone.com/news/press/anthropic-partners-with-blackstone-hellman-friedman-and-goldman-sachs-to-launch-enterprise-ai-services-firm/">https://www.blackstone.com/news/press/anthropic-partners-with-blackstone-hellman-friedman-and-goldman-sachs-to-launch-enterprise-ai-services-firm/</a></li>
+<li id="s11">Anthropic — Head of Laboratory Facilities (2026-11-24) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5490494008">https://job-boards.greenhouse.io/anthropic/jobs/5490494008</a></li>
+<li id="s12">Anthropic — Chip Physical Design Engineer (2026-12-09) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5506813008">https://job-boards.greenhouse.io/anthropic/jobs/5506813008</a></li>
+<li id="s13">Anthropic — Corporate Development Lead, Life Sciences (2026-09-04) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5358110008">https://job-boards.greenhouse.io/anthropic/jobs/5358110008</a></li>
+<li id="s14">Anthropic — Applied AI Engineer, Startups (Physical AI) (2026-10-15) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5454673008">https://job-boards.greenhouse.io/anthropic/jobs/5454673008</a></li>
+<li id="s15">TechCrunch, Periodic Labs $300M seed, 2025-10-20 — <a href="https://techcrunch.com/2025/10/20/top-openai-google-brain-researchers-set-off-a-300m-vc-frenzy-for-their-startup-periodic-labs/">https://techcrunch.com/2025/10/20/top-openai-google-brain-researchers-set-off-a-300m-vc-frenzy-for-their-startup-periodic-labs/</a></li>
+<li id="s16">Sacra, Lila Sciences (reported ~$2B Series B at ~$8.5B pre-money, 2026) — <a href="https://sacra.com/c/lila-sciences/">https://sacra.com/c/lila-sciences/</a></li>
+<li id="s17">Dealroom, market map: 33 AI-native rollups across 14 industries, 2026-11-18 — <a href="https://dealroom.co/news/x-2123013552038707409-market-map-33-ai-native-rollups-across-14-industries-including-three-tak/">https://dealroom.co/news/x-2123013552038707409-market-map-33-ai-native-rollups-across-14-industries-including-three-tak/</a></li>
+<li id="s18">Anthropic — Product Policy Manager, Access Programs (2026-12-01) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5498210008">https://job-boards.greenhouse.io/anthropic/jobs/5498210008</a></li>
+<li id="s19">OpenAI — Research Engineer / Scientist, RSI (2026-08-05) — <a href="https://jobs.ashbyhq.com/openai/7243bdb7-7f75-4dff-a10f-18bd7296f632">https://jobs.ashbyhq.com/openai/7243bdb7-7f75-4dff-a10f-18bd7296f632</a></li>
+<li id="s20">GE Vernova Q3 2026 results press release (SEC exhibit) — <a href="https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm">https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm</a></li>
+<li id="s21">SourceBySpec, &quot;Power transformer lead times 2026: 128 to 144 weeks&quot; (citing Wood Mackenzie Q2 2025 survey) — <a href="https://www.sourcebyspec.com/news/power-transformer-lead-times-2026-128-to-144-weeks-versus-pre-shortage-baseline.html">https://www.sourcebyspec.com/news/power-transformer-lead-times-2026-128-to-144-weeks-versus-pre-shortage-baseline.html</a></li>
+<li id="s22">MIT Technology Review, data centers and natural gas, 2026-11-24 — <a href="https://www.technologyreview.com/2026/11/24/1149622/data-centers-natural-gas/">https://www.technologyreview.com/2026/11/24/1149622/data-centers-natural-gas/</a></li>
+<li id="s23">Anthropic — Supplier Industrialization Engineer (posted 2026-12-07) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5504201008">https://job-boards.greenhouse.io/anthropic/jobs/5504201008</a></li>
+<li id="s24">Anthropic — Data Center OFE Sourcing Lead, Power &amp; Cooling (2026-08-28) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5409569008">https://job-boards.greenhouse.io/anthropic/jobs/5409569008</a></li>
+<li id="s25">OpenAI — Controls Engineer, Power Generation &amp; Microgrid (2026-12-07) — <a href="https://jobs.ashbyhq.com/openai/13aea5c2-b971-48a7-8e8a-c105afd6c2ef">https://jobs.ashbyhq.com/openai/13aea5c2-b971-48a7-8e8a-c105afd6c2ef</a></li>
+<li id="s26">Bloomberg, &quot;Data center gas plants to lift US power emissions 10%, BNEF says&quot;, 2026-11-11 — <a href="https://www.bloomberg.com/news/articles/2026-11-11/data-center-gas-plants-to-lift-us-power-emissions-10-bnef-says">https://www.bloomberg.com/news/articles/2026-11-11/data-center-gas-plants-to-lift-us-power-emissions-10-bnef-says</a></li>
+<li id="s27">Anthropic — Treasury, Commodities Risk Management (2026-12-09) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5506332008">https://job-boards.greenhouse.io/anthropic/jobs/5506332008</a></li>
+<li id="s28">Anthropic — Energy Supply Lead, Power Supply and PPA (2026-11-02) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5469341008">https://job-boards.greenhouse.io/anthropic/jobs/5469341008</a></li>
+<li id="s29">DatacenterDynamics, Piq raises $5M seed (grid planning) — <a href="https://www.datacenterdynamics.com/en/news/agentic-grid-planning-platform-piq-raises-5m-in-seed-funding/">https://www.datacenterdynamics.com/en/news/agentic-grid-planning-platform-piq-raises-5m-in-seed-funding/</a></li>
+<li id="s30">DatacenterDynamics, Soma Energy raises $7M — <a href="https://www.datacenterdynamics.com/en/news/soma-energy-raises-7m-to-speed-data-center-grid-connections-with-ai/">https://www.datacenterdynamics.com/en/news/soma-energy-raises-7m-to-speed-data-center-grid-connections-with-ai/</a></li>
+<li id="s31">Latitude Media, Mercury Computing (utility flexibility) — <a href="https://www.latitudemedia.com/news/mercury-computing-is-bringing-data-center-flexibility-straight-to-utilities/">https://www.latitudemedia.com/news/mercury-computing-is-bringing-data-center-flexibility-straight-to-utilities/</a></li>
+<li id="s32">PCMag, &quot;$130 billion worth of data center projects blocked in Q1 2026&quot; — <a href="https://www.pcmag.com/news/report-130-billion-worth-of-data-center-projects-blocked-in-q1-2026">https://www.pcmag.com/news/report-130-billion-worth-of-data-center-projects-blocked-in-q1-2026</a></li>
+<li id="s33">Data Center Watch, Q2 2026 report — <a href="https://www.datacenterwatch.org/q2-2026">https://www.datacenterwatch.org/q2-2026</a></li>
+<li id="s34">DatacenterDynamics, local data center moratoria voted in across the US, 2026 — <a href="https://www.datacenterdynamics.com/en/news/local-data-center-moratoria-limits-and-restrictions-voted-in-across-the-us/">https://www.datacenterdynamics.com/en/news/local-data-center-moratoria-limits-and-restrictions-voted-in-across-the-us/</a></li>
+<li id="s35">PJM Inside Lines, 2028/2029 Base Residual Auction results, 2026-07-14 — <a href="https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/">https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/</a></li>
+<li id="s36">Anthropic — Community Engagement Manager, Data Centers (Ohio) (2026-12-01) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5498412008">https://job-boards.greenhouse.io/anthropic/jobs/5498412008</a></li>
+<li id="s37">Anthropic, &quot;Covering electricity price increases&quot;, Feb 2026 — <a href="https://www.anthropic.com/news/covering-electricity-price-increases">https://www.anthropic.com/news/covering-electricity-price-increases</a></li>
+<li id="s38">OpenAI — Site Selection Lead (2026-12-04) — <a href="https://jobs.ashbyhq.com/openai/98f65aa5-0f19-4942-9296-63382883dc55">https://jobs.ashbyhq.com/openai/98f65aa5-0f19-4942-9296-63382883dc55</a></li>
+<li id="s39">OpenAI — Workforce Development &amp; Education Manager, Infrastructure Sites (2026-10-15) — <a href="https://jobs.ashbyhq.com/openai/8f8e9acf-37e7-4085-9ab4-f794c186331a">https://jobs.ashbyhq.com/openai/8f8e9acf-37e7-4085-9ab4-f794c186331a</a></li>
+<li id="s40">CNBC, AI data center construction worker shortage, 2026-11-28 — <a href="https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html">https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html</a></li>
+<li id="s41">Reuters, data center rush worsens shortages of power-grid workers, 2026-05-18 — <a href="https://www.reuters.com/business/energy/data-center-rush-worsens-shortages-power-grid-workers--reeii-2026-05-18/">https://www.reuters.com/business/energy/data-center-rush-worsens-shortages-power-grid-workers--reeii-2026-05-18/</a></li>
+<li id="s42">OpenAI — Product Manager, Ads Format (2026-12-02) — <a href="https://jobs.ashbyhq.com/openai/00fdad34-20a7-4e8c-9471-afba29ebcbc4">https://jobs.ashbyhq.com/openai/00fdad34-20a7-4e8c-9471-afba29ebcbc4</a></li>
+<li id="s43">Shopify, AI commerce at scale (ACP/UCP integrations) — <a href="https://www.shopify.com/news/ai-commerce-at-scale">https://www.shopify.com/news/ai-commerce-at-scale</a></li>
+<li id="s44">Digiday, ads for AI agents have a measurement problem — <a href="https://digiday.com/media/media-briefing-ads-for-ai-agents-have-a-measurement-problem/">https://digiday.com/media/media-briefing-ads-for-ai-agents-have-a-measurement-problem/</a></li>
+<li id="s45">Value Add VC, AI search optimization startups 2026 funding — <a href="https://valueaddvc.com/blog/ai-search-optimization-startups-2026-geo-aeo-funding-investors">https://valueaddvc.com/blog/ai-search-optimization-startups-2026-geo-aeo-funding-investors</a></li>
+<li id="s46">Anthropic — CMC &amp; Manufacturing Lead, Life Sciences (2026-11-13) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5481396008">https://job-boards.greenhouse.io/anthropic/jobs/5481396008</a></li>
+<li id="s47">FDA, Rare Disease Evidence Principles, 2025-09-03 — <a href="https://www.fda.gov/news-events/press-announcements/fda-advances-rare-disease-drug-development-new-evidence-principles">https://www.fda.gov/news-events/press-announcements/fda-advances-rare-disease-drug-development-new-evidence-principles</a></li>
+<li id="s48">Prasad &amp; Makary, NEJM, &quot;plausible mechanism&quot; pathway, 2025-11-12 — <a href="https://www.nejm.org/doi/full/10.1056/NEJMsb2512695">https://www.nejm.org/doi/full/10.1056/NEJMsb2512695</a></li>
+<li id="s49">GEN, Conquering the complexities of AAV manufacturing — <a href="https://www.genengnews.com/topics/bioprocessing/conquering-the-complexities-of-aav-manufacturing-advances-in-efficiency-scalability-compliance/">https://www.genengnews.com/topics/bioprocessing/conquering-the-complexities-of-aav-manufacturing-advances-in-efficiency-scalability-compliance/</a></li>
+<li id="s50">Security Boulevard, &quot;Where $6.6B in AI agent security funding went&quot;, Nov 2026 — <a href="https://securityboulevard.com/2026/11/where-6-6b-in-ai-agent-security-funding-went/">https://securityboulevard.com/2026/11/where-6-6b-in-ai-agent-security-funding-went/</a></li>
+<li id="s51">TechCrunch, Runlayer raises $90M Series B at $850M, 2026-12-10 — <a href="https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/">https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/</a></li>
+<li id="s52">NSA/CISA, MCP security guidance, 2026-06-02 — <a href="https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF">https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF</a></li>
+<li id="s53">OpenAI, &quot;OpenAI to acquire Promptfoo&quot; — <a href="https://openai.com/index/openai-to-acquire-promptfoo/">https://openai.com/index/openai-to-acquire-promptfoo/</a></li>
+<li id="s54">OpenAI — Mechanical Design Engineer, Battery Pack, Robotics (2026-11-20) — <a href="https://jobs.ashbyhq.com/openai/ebe31cd6-0b6a-4214-b3c1-7dd7074753d6">https://jobs.ashbyhq.com/openai/ebe31cd6-0b6a-4214-b3c1-7dd7074753d6</a></li>
+<li id="s55">Robotics Center, State of Robotics 2026 (teleop data pricing; single industry source) — <a href="https://www.roboticscenter.ai/state-of-robotics-2026">https://www.roboticscenter.ai/state-of-robotics-2026</a></li>
+<li id="s56">Figure AI job board (112 roles), pulled 2026-12-15 — <a href="https://job-boards.greenhouse.io/figureai">https://job-boards.greenhouse.io/figureai</a></li>
+<li id="s57">Cignal AI, datacom optical component revenue doubles to $7.7B in 1Q26 — <a href="https://cignal.ai/2026/06/datacom-optical-component-revenue-doubles-to-7-7-billion-in-1q26/">https://cignal.ai/2026/06/datacom-optical-component-revenue-doubles-to-7-7-billion-in-1q26/</a></li>
+<li id="s58">NashNova, Nomura: 1.6T DSP supply gap to persist through H2 2027, Oct 2026 — <a href="https://www.nashnova.com/feed/special/nomura-1-6t-optical-transceiver-dsp-supply-gap-to-persist-through-h2-2027-13158">https://www.nashnova.com/feed/special/nomura-1-6t-optical-transceiver-dsp-supply-gap-to-persist-through-h2-2027-13158</a></li>
+<li id="s59">Cignal AI, FCC ban on new Chinese optical modules, Aug 2026 — <a href="https://cignal.ai/2026/08/fcc-ban-on-new-chinese-optical-modules/">https://cignal.ai/2026/08/fcc-ban-on-new-chinese-optical-modules/</a></li>
+<li id="s60">OpenAI — Hardware Strategic Sourcing Manager, Optics (2026-09-11) — <a href="https://jobs.ashbyhq.com/openai/23014bc8-37d4-4fd9-9a77-d95fdd33437f">https://jobs.ashbyhq.com/openai/23014bc8-37d4-4fd9-9a77-d95fdd33437f</a></li>
+      </ol>
+    </div>
+
+    <p class="generated">Generated by Galileo 🔭 · December 15, 2026</p>
+  </div>
+</body>
+</html>
