@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiet Alpha 2: What 91 VC Firms Changed Their Minds About — Galileo Research</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --text: #1a1a1a;
+      --text-secondary: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    /* Back link */
+    .back-link {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* Header */
+    .report-header {
+      margin-top: 16px;
+      margin-bottom: 36px;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 20px;
+    }
+
+    .report-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .report-header .subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .report-header .meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .report-header .meta span {
+      margin-right: 16px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section p {
+      margin-bottom: 14px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section ul, .section ol {
+      margin-bottom: 14px;
+      padding-left: 24px;
+    }
+
+    .section li {
+      margin-bottom: 6px;
+    }
+
+    /* Executive Summary box */
+    .exec-summary {
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 32px;
+    }
+
+    .exec-summary h2 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .exec-summary p {
+      margin-bottom: 12px;
+    }
+
+    .exec-summary ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .exec-summary li {
+      margin-bottom: 4px;
+    }
+
+    .exec-summary .bottom-line {
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    /* Sub-headers within sections */
+    .section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+
+    .section h3:first-child {
+      margin-top: 0;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      font-size: 14px;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--bg-secondary);
+    }
+
+    /* Callout boxes */
+    .callout {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .callout.warning {
+      border-left: 3px solid #f59e0b;
+    }
+
+    .callout.insight {
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Citations */
+    .cite {
+      font-size: 10px;
+      color: var(--accent);
+      vertical-align: super;
+      cursor: pointer;
+      text-decoration: none;
+      margin-left: 1px;
+    }
+
+    .cite:hover {
+      text-decoration: underline;
+    }
+
+    /* Sources Section */
+    .sources {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 40px;
+    }
+
+    .sources h2 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .sources ol {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding-left: 24px;
+    }
+
+    .sources li {
+      margin-bottom: 8px;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    .source-pub {
+      font-style: italic;
+    }
+
+    /* Footer */
+    .generated {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Second/third order effect markers */
+    .order-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .order-tag.first { background: #dbeafe; color: #1d4ed8; }
+    .order-tag.second { background: #fef3c7; color: #92400e; }
+    .order-tag.third { background: #fce7f3; color: #9d174d; }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      .report-header h1 { font-size: 24px; }
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 6px 8px; }
+    }
+    .urg{font-weight:700} .muted{color:var(--text-secondary);font-size:13px} .data-table td{vertical-align:top} blockquote{margin:8px 0 8px 0;padding-left:12px;border-left:3px solid #ddd;color:#333}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← All Reports</a>
+
+    <header class="report-header">
+      <h1>Quiet Alpha 2: What 91 VC Firms Changed Their Minds About</h1>
+      <p class="subtitle">Six months of venture writing (Jun–Dec 2026) against the six before it, which of June’s long shots are coming true, and the strangest claims in the batch</p>
+      <div class="meta">
+        <span>📅 December 17, 2026</span>
+        <span>🔭 Galileo Research</span>
+      </div>
+    </header>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <div class="exec-summary">
+      <h2>Executive Summary</h2>
+      <p>We re-read every forward-looking claim published by 91 venture firms between December 2025 and December 2026. That came to 1,419 claims, and 1,268 of their quotes are verified word for word against the source. We compared the second half (Jun–Dec) with the first, and checked each of June’s single-firm long shots<a class="cite" href="#s1">[1]</a> against what has happened since.</p>
+<ul>
+<li><b>Power and the grid is the biggest riser:</b> the number of firms writing about it doubled. The conversation moved from “AI needs energy” to specific chokepoints: equipment, transmission, and local opposition.</li>
+<li><b>Robotics and the AI capex boom are now consensus.</b> The bears are fewer, but their arguments are sharper.</li>
+<li><b>June’s long shots that are coming true are about friction, not capability:</b> backlash against data centers, liability for AI actions, shortages of skilled workers, and agent memory. The capability bets, such as AI scientists, turned into consensus and the labs are now building them.</li>
+<li><b>Uncrowded and now backed by evidence:</b> insurance and liability for AI agents, and tools that help data center projects win local approval.</li>
+</ul>
+<p class="bottom-line">Bottom line: the venture crowd has piled into atoms, power and robotics. The edge has moved to the human and institutional bottlenecks around AI (permission, liability, labor), where June’s lone voices are being proved right and few firms are writing yet.</p>
+
+    </div>
+
+    <!-- MAIN CONTENT SECTIONS -->
+    
+<div class="section">
+<div class="section-title">1. What changed between the two halves</div>
+<p class="muted">Counts are distinct firms from the June panel with a verified claim on the theme, Dec–May → Jun–Dec. Fewer panel firms published in the second half (64 → 58), so the share of active firms is shown too. Themes were assigned by reading each claim, not by keyword (see Methodology).</p>
+<table class="data-table">
+<tr><th>Theme</th><th>Firms</th><th>Share</th><th>Direction</th></tr>
+<tr><td>Power and grid as the AI bottleneck (three power, grid and siting sub-themes combined)</td><td>7 → 14</td><td>11% → 24%</td><td class="urg">Rising (biggest)</td></tr>
+<tr><td>Robotics and physical AI</td><td>14 → 20</td><td>22% → 34%</td><td class="urg">Rising</td></tr>
+<tr><td>AI infrastructure capex</td><td>13 → 19</td><td>20% → 32%</td><td class="urg">Rising</td></tr>
+<tr><td>Open-weight models as geopolitics</td><td>3 → 9</td><td>5% → 16%</td><td class="urg">Rising</td></tr>
+<tr><td>Inference as the runtime</td><td>13 → 17</td><td>20% → 29%</td><td>Near rising</td></tr>
+<tr><td>Agents replace copilots</td><td>29 → 25</td><td>45% → 43%</td><td>Constant (most-held view)</td></tr>
+<tr><td>Software moats eroding</td><td>25 → 26</td><td>39% → 45%</td><td>Constant</td></tr>
+<tr><td>Agent infrastructure</td><td>18 → 21</td><td>28% → 36%</td><td>Constant</td></tr>
+<tr><td>Agent identity and security</td><td>17 → 12</td><td>27% → 21%</td><td>Cooling</td></tr>
+<tr><td>“The app layer gets commoditized”</td><td>22 → 12</td><td>34% → 21%</td><td>Falling</td></tr>
+<tr><td>AI-native services beat SaaS</td><td>17 → 9</td><td>27% → 16%</td><td>Falling</td></tr>
+<tr><td>Defense tech</td><td>8 → 7</td><td>13% → 12%</td><td>Steady count, souring tone</td></tr>
+</table>
+<p><b>Power moved from slogan to chokepoint.</b> Conviction: <i>“A large share of announced datacenter capacity will not be delivered on time, and the binding constraint is often equipment.”</i><a class="cite" href="#s2">[2]</a> Initialized: <i>“The grid needs to roughly 10x over the next decade to keep pace with AI compute and electrification.”</i><a class="cite" href="#s3">[3]</a> The bear case comes from Theory: <i>“New US data-center permits fall to zero in 2027.”</i><a class="cite" href="#s4">[4]</a></p>
+<p><b>The capex boom is consensus, and the bears are sharper.</b> Lux: <i>“We'd put greater than 50% odds of the following: AI erodes the very cash engines that fund it.”</i><a class="cite" href="#s5">[5]</a> Founder Collective: <i>“Prices ran about five times ahead of the outcomes they were underwriting.”</i><a class="cite" href="#s6">[6]</a> Topology (newly added firm) compares venture’s enthusiasm for physical-world startups to the 1840s railway bubble and the 1990s fiber glut (paraphrased).</p>
+<p><b>Open models became a question about China.</b> Contrary: <i>“six of the ten models on the leading AI leaderboard were developed in China”</i><a class="cite" href="#s7">[7]</a>. Lux: <i>“When labs in Beijing hand the developing world capable free models, it's not generosity but seeding and embedding their defaults”</i><a class="cite" href="#s8">[8]</a>.</p>
+<p><b>Defense held its count but soured.</b> Founders Fund’s Trae Stephens on mid-stage defense valuations: <i>“It's completely disconnected from reality.”</i><a class="cite" href="#s9">[9]</a></p>
+</div>
+
+<div class="section">
+<div class="section-title">2. June’s long shots: which are coming true</div>
+<p>In June we listed 133 “lone signals”: theses held by only one firm in the corpus<a class="cite" href="#s1">[1]</a>. Here is how the most investable ones have held up, judged against the second-half writing and against events.</p>
+<table class="data-table">
+<tr><th>June long shot (firm)</th><th>Status</th><th>Evidence since</th></tr>
+<tr><td>AI backlash intensifies as tools improve (Greylock)</td><td class="urg">Strong</td><td>Data center opponents won virtually all of ~40 local ballot measures in 10 states in November (preliminary)<a class="cite" href="#s10">[10]</a><a class="cite" href="#s11">[11]</a>. ~$130B of projects were blocked or delayed in Q1 and $68B in Q2<a class="cite" href="#s12">[12]</a><a class="cite" href="#s13">[13]</a>.</td></tr>
+<tr><td>Liability is the moat labs won’t take (Emergence)</td><td class="urg">Strong</td><td>Since January, standard liability policies can exclude generative AI, and large carriers have filed to use the exclusions<a class="cite" href="#s14">[14]</a>. 500 Global and Neo make the same argument (below).</td></tr>
+<tr><td>Humans in the field become the binding constraint (First Round)</td><td class="urg">Strong</td><td>Shortages of data center construction workers<a class="cite" href="#s15">[15]</a>. OpenAI is funding trades training at its sites<a class="cite" href="#s16">[16]</a>. Lowercarbon puts the wire-harness market alone at over $100B<a class="cite" href="#s17">[17]</a>.</td></tr>
+<tr><td>Autonomous AI scientists as a category (2048)</td><td class="urg">Strong, now consensus</td><td>Air Street predicts AI beats human-led model research<a class="cite" href="#s18">[18]</a>. Redpoint says labs become the biggest buyers of biology data<a class="cite" href="#s19">[19]</a>. Periodic raised a $300M seed<a class="cite" href="#s20">[20]</a>.</td></tr>
+<tr><td>Prediction markets replace polls (Paradigm)</td><td class="urg">Strong (proved by the market)</td><td>Kalshi raised $1B at a $40B valuation in October<a class="cite" href="#s21">[21]</a>. None of the 91 firms wrote about it in the second half.</td></tr>
+<tr><td>Memory is the agent bottleneck (SPC, BasisSet, Emergence)</td><td class="urg">Strong</td><td>From three separate long shots to a cluster: 2048<a class="cite" href="#s22">[22]</a>, Amplify<a class="cite" href="#s23">[23]</a>, General Catalyst<a class="cite" href="#s24">[24]</a>. Anthropic is now hiring for Memory &amp; Search<a class="cite" href="#s25">[25]</a>, a sign a lab may build it.</td></tr>
+<tr><td>AI breaks resource discovery, not scarcity (Khosla)</td><td>Early</td><td>Breakthrough Energy Ventures on KoBold<a class="cite" href="#s26">[26]</a>; Initialized: <i>“You cannot software your way out of a materials limit.”</i><a class="cite" href="#s27">[27]</a></td></tr>
+<tr><td>Postgres absorbs specialized data systems (Headline)</td><td>Early</td><td>Coatue: <i>“agents now deploy the majority of databases on the platform.”</i><a class="cite" href="#s28">[28]</a></td></tr>
+<tr><td>Machine-initiated payments (TenOneTen, a16z)</td><td>Early</td><td>Theory: agentic orders were 1.3% of Black Friday 2026 orders, with baskets of $230 against $104<a class="cite" href="#s29">[29]</a>. The counter-signal is that merchants are blocking shopping bots<a class="cite" href="#s30">[30]</a>.</td></tr>
+<tr><td>Enterprise AI adoption plateaus (Contrary)</td><td>Early, contested</td><td>Menlo: US adult adoption rose only from 61% to 64%<a class="cite" href="#s31">[31]</a>. Founder Collective: about $6T of revenue a year is needed by 2031<a class="cite" href="#s32">[32]</a>.</td></tr>
+<tr><td>An AlphaFold moment for physics simulation (Conviction)</td><td>Early</td><td>Conviction on analog chip design<a class="cite" href="#s33">[33]</a>; Shield on electromagnetic fields as an AI primitive<a class="cite" href="#s34">[34]</a>.</td></tr>
+<tr><td>Live sports as scarce, provably real media (Lightspeed)</td><td>Early</td><td>Thrive: <i>“In a world of abundant intelligence, certain scarce human experiences may matter more.”</i><a class="cite" href="#s35">[35]</a></td></tr>
+<tr><td>Consumer agents kill ad-based business models (Khosla)</td><td>Wrong way</td><td>OpenAI is building an ads product<a class="cite" href="#s36">[36]</a>.</td></tr>
+<tr><td>AI adult content goes mainstream (Slow)</td><td>Wrong way</td><td>OpenAI paused its adult mode indefinitely in March<a class="cite" href="#s37">[37]</a>.</td></tr>
+<tr><td>Hype around forward-deployed engineers destroys the economics (Flybridge)</td><td>Wrong way</td><td>The labs doubled down: OpenAI’s Deployment Company is buying services firms<a class="cite" href="#s38">[38]</a>.</td></tr>
+<tr><td>Stagnation persists outside software (Thiel Capital)</td><td>Wrong way</td><td>Robotics and capex are the two fastest-rising themes (§1).</td></tr>
+</table>
+<p><b>The liability thesis now has three voices.</b> 500 Global: <i>“Enterprises want someone who will be accountable if something goes wrong.”</i><a class="cite" href="#s39">[39]</a> Neo’s Ali Partovi goes further: the law should hold AI companies responsible <i>“as if they did it intentionally”</i><a class="cite" href="#s40">[40]</a>. Insurers are writing AI out of standard policies<a class="cite" href="#s14">[14]</a>, which leaves a gap that specialist cover and accountable service providers can fill.</p>
+<p><b>The pattern.</b> June’s long shots that came true were about friction: political, legal and physical. The capability bets became consensus and moved inside the labs. This matches what lab hiring shows<a class="cite" href="#s41">[41]</a>.</p>
+</div>
+
+<div class="section">
+<div class="section-title">3. Off the deep end: the strangest claims of the second half</div>
+<p class="muted">Ranked by how far each is from consensus. We make no claim they are right. All quotes are verified against the source.</p>
+<ul>
+<li><b>Situational Awareness LP</b> (newly added firm), the furthest out by a wide margin: <i>“We are headed to full-on superintelligence in 2028. Things will get pretty crazy”</i><a class="cite" href="#s42">[42]</a> Anthropic <i>“could be the most profitable company in the world by EOY27”</i><a class="cite" href="#s43">[43]</a>. H100 rental prices rising <i>“to hundreds of dollars an hour as models approach top-human economic value”</i><a class="cite" href="#s44">[44]</a>. Nvidia’s engineering made <i>“as obsolete as mathematicians”</i><a class="cite" href="#s45">[45]</a>. Asteroid mining floods the gold market by the early 2030s (a reporter’s paraphrase)<a class="cite" href="#s46">[46]</a>.</li>
+<li><b>Pantera:</b> a humanoid where <i>“the judgment comes from living neurons rather than a chip”</i><a class="cite" href="#s47">[47]</a>, running on rented human brain cells.</li>
+<li><b>Lowercarbon</b> (newly added firm), on drone cloud-seeding to double the Colorado River’s flow: <i>“The question is no longer whether humans will make more rain, but who will get good at doing it first.”</i><a class="cite" href="#s48">[48]</a> It also backs wave-energy nodes making power <i>“for around 2 cents a kilowatt-hour”</i><a class="cite" href="#s49">[49]</a>.</li>
+<li><b>Neo:</b> with <i>“real penalties, including prison time”</i> on the table, AI executives <i>“would reset their priorities”</i><a class="cite" href="#s50">[50]</a>.</li>
+<li><b>BoostVC</b> (January): <i>“Sentient robots will be inside 1 million homes”</i> by the end of 2026<a class="cite" href="#s51">[51]</a>. It hasn’t happened.</li>
+<li><b>Index</b> (on a portfolio company): agent web traffic <i>“could surpass human traffic by 1,000 times within the next five years”</i><a class="cite" href="#s52">[52]</a>.</li>
+<li><b>Abstract:</b> <i>“a little device that we wear over our ear that understands our thoughts”</i>, five to ten years out<a class="cite" href="#s53">[53]</a>.</li>
+<li><b>Lightspeed:</b> if compute trades like oil, <i>“annual trading would approach $20-40T on today's spending alone”</i><a class="cite" href="#s54">[54]</a>.</li>
+<li><b>Paradigm:</b> <i>“remove CI.”</i><a class="cite" href="#s55">[55]</a></li>
+<li><b>Eclipse</b> (newly added firm): <i>“My portfolio construction is not to have a portfolio construction.”</i><a class="cite" href="#s56">[56]</a></li>
+</ul>
+</div>
+
+<div class="section">
+<div class="section-title">4. What it means for a seed investor</div>
+<ul>
+<li><b>Lean into friction:</b> insurance and liability for agent actions, tools that help data center projects win local approval and compensate host communities, and training and staffing for skilled trades. June’s long shots here are being proved right, and few firms are writing about them.</li>
+<li><b>Be careful in the crowd:</b> robotics and capex-adjacent bets are now the consensus, with almost no bears in robotics. Underwrite as if Topology’s railway-bubble analogy might be right.</li>
+<li><b>Capability bets are now lab territory:</b> AI scientists and agent memory became lab roadmap items within six months. The opening is in data and execution (machine-ready experiments, structured enterprise memory), not the model layer.</li>
+<li><b>Fade:</b> the theses that agents kill ads, and AI-native services beating SaaS as a blanket rule.</li>
+</ul>
+<div class="callout warning"><b>Watch:</b> whether the falling “services beat SaaS” count and Menlo’s adoption plateau turn into downgrades of AI-native services companies in 2027, and whether specialist AI liability cover reaches the standard market.</div>
+</div>
+
+<div class="section" id="method">
+<div class="section-title">Methodology</div>
+<p class="muted">The corpus is 91 firms: the 69 firms from June’s panel plus newly added firms such as Lux, Situational Awareness, Topology, Steel Atlas and Theory. We harvested essays, letters, Substacks and podcast transcripts from Dec 2025 to Dec 2026. We kept 1,419 claims; 1,268 have verbatim-verified quotes and 137 are close matches, and only verified quotes appear above. We assigned 47 themes by reading each claim (three labelling passes, 15 batches); a spot audit found 95% assigned correctly. Trend counts use panel firms only, so the added firms don’t distort the comparison. An independent reviewer recomputed the counts exactly. Limits: Riot published nothing we could read in the second half (its memos are blocked), and Founders Fund’s own site was silent, so partner interviews were used. Stance labels were assigned during harvesting. Counts measure how many firms raised a theme, not how strongly they hold it.</p>
+</div>
+
+    <!-- SOURCES -->
+    <div class="sources">
+      <h2>Sources</h2>
+      <ol>
+        <li id="s1">Galileo Research, &quot;The Quiet Alpha Map&quot; (v3, June 8 2026) — source of the June lone signals — <a href="https://galileo-research.pages.dev/2026-06-08-quiet-alpha-map-v3">https://galileo-research.pages.dev/2026-06-08-quiet-alpha-map-v3</a></li>
+<li id="s2">Conviction, 2026-09-09 — verified quote — <a href="https://www.conviction.com/startups.html">https://www.conviction.com/startups.html</a></li>
+<li id="s3">Initialized Capital, 2026-06-30 — verified quote — <a href="https://blog.initialized.com/2026/06/the-ai-world-requires-new-materials/">https://blog.initialized.com/2026/06/the-ai-world-requires-new-materials/</a></li>
+<li id="s4">Theory Ventures, 2026-12-01 — verified quote (new cohort) — <a href="https://tomtunguz.com/2027-predictions/">https://tomtunguz.com/2027-predictions/</a></li>
+<li id="s5">Lux Capital, 2026-11-12 — verified quote (new cohort) — <a href="https://www.luxcapital.com/news/lux-q3-2026-report">https://www.luxcapital.com/news/lux-q3-2026-report</a></li>
+<li id="s6">Founder Collective, 2026-11-23 — verified quote — <a href="https://foundercollective.com/blog/the-biggest-exit-in-tech-history-wasnt-the-biggest-multiple/">https://foundercollective.com/blog/the-biggest-exit-in-tech-history-wasnt-the-biggest-multiple/</a></li>
+<li id="s7">Contrary, 2026-06-27 — verified quote — <a href="https://contraryresearch.substack.com/p/token-costs-threaten-frontier-lab">https://contraryresearch.substack.com/p/token-costs-threaten-frontier-lab</a></li>
+<li id="s8">Lux Capital, 2026-08-15 — verified quote (new cohort) — <a href="https://www.luxcapital.com/news/lux-q2-2026-report">https://www.luxcapital.com/news/lux-q2-2026-report</a></li>
+<li id="s9">Founders Fund, 2026-06-05 — verified quote — <a href="https://fortune.com/2026/06/05/anduril-trae-stephens-founders-fund-defense-tech-ipo-palantir-venture-capital/">https://fortune.com/2026/06/05/anduril-trae-stephens-founders-fund-defense-tech-ipo-palantir-venture-capital/</a></li>
+<li id="s10">Route Fifty, &quot;Voters reject data centers in local ballot initiatives&quot;, Nov 2026 — <a href="https://www.route-fifty.com/artificial-intelligence/2026/11/voters-reject-data-centers-local-ballot-initiatives/417033/">https://www.route-fifty.com/artificial-intelligence/2026/11/voters-reject-data-centers-local-ballot-initiatives/417033/</a></li>
+<li id="s11">Semafor, &quot;US voters roundly reject data centers in ballot measures&quot;, 2026-11-04 — <a href="https://www.semafor.com/article/11/04/2026/us-voters-roundly-reject-data-centers-in-ballot-measures">https://www.semafor.com/article/11/04/2026/us-voters-roundly-reject-data-centers-in-ballot-measures</a></li>
+<li id="s12">PCMag, &quot;$130 billion worth of data center projects blocked in Q1 2026&quot; — <a href="https://www.pcmag.com/news/report-130-billion-worth-of-data-center-projects-blocked-in-q1-2026">https://www.pcmag.com/news/report-130-billion-worth-of-data-center-projects-blocked-in-q1-2026</a></li>
+<li id="s13">Data Center Watch, Q2 2026 report — <a href="https://www.datacenterwatch.org/q2-2026">https://www.datacenterwatch.org/q2-2026</a></li>
+<li id="s14">Insurance Business, &quot;Standard carriers are writing AI out of their policies; E&amp;S is coming to the rescue&quot;, 2026 — <a href="https://www.insurancebusinessmag.com/us/news/technology/standard-carriers-are-writing-ai-out-of-their-policies-eands-is-coming-to-the-rescue-600815.aspx">https://www.insurancebusinessmag.com/us/news/technology/standard-carriers-are-writing-ai-out-of-their-policies-eands-is-coming-to-the-rescue-600815.aspx</a></li>
+<li id="s15">CNBC, AI data center construction worker shortage, 2026-11-28 — <a href="https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html">https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html</a></li>
+<li id="s16">OpenAI — Workforce Development &amp; Education Manager, Infrastructure Sites (posted 2026-10-15) — <a href="https://jobs.ashbyhq.com/openai/8f8e9acf-37e7-4085-9ab4-f794c186331a">https://jobs.ashbyhq.com/openai/8f8e9acf-37e7-4085-9ab4-f794c186331a</a></li>
+<li id="s17">Lowercarbon Capital, 2026-07-15 — verified quote (new cohort) — <a href="https://lowercarbon.com/2026/07/15/nothing-turns-on-without-a-wire/">https://lowercarbon.com/2026/07/15/nothing-turns-on-without-a-wire/</a></li>
+<li id="s18">Air Street Capital, 2026-10-08 — verified quote (new cohort) — <a href="https://press.airstreet.com/p/state-of-ai-2026">https://press.airstreet.com/p/state-of-ai-2026</a></li>
+<li id="s19">Redpoint, 2026-12-03 — verified quote — <a href="https://www.redpoint.com/content-hub/written/from-intelligence-to-impact-our-2027-applied-ai-predictions/">https://www.redpoint.com/content-hub/written/from-intelligence-to-impact-our-2027-applied-ai-predictions/</a></li>
+<li id="s20">TechCrunch, Periodic Labs $300M seed, 2025-10-20 — <a href="https://techcrunch.com/2025/10/20/top-openai-google-brain-researchers-set-off-a-300m-vc-frenzy-for-their-startup-periodic-labs/">https://techcrunch.com/2025/10/20/top-openai-google-brain-researchers-set-off-a-300m-vc-frenzy-for-their-startup-periodic-labs/</a></li>
+<li id="s21">Fortune, Kalshi raised $1B at a $40B valuation (Oct 2026), 2026-12-10 — <a href="https://fortune.com/2026/12/10/kalshi-jpmorgan-wage-of-sin-polymarket-predictions-markets-delinquencies/">https://fortune.com/2026/12/10/kalshi-jpmorgan-wage-of-sin-polymarket-predictions-markets-delinquencies/</a></li>
+<li id="s22">2048 Ventures, 2026-10-06 — verified quote — <a href="https://2048.vc/blog/our-investment-in-zeroset">https://2048.vc/blog/our-investment-in-zeroset</a></li>
+<li id="s23">Amplify Partners, 2026-06-23 — verified quote (new cohort) — <a href="https://www.amplifypartners.com/blog-posts/announcing-our-investment-in-engram-the-memory-dream-team">https://www.amplifypartners.com/blog-posts/announcing-our-investment-in-engram-the-memory-dream-team</a></li>
+<li id="s24">General Catalyst, 2026-07-01 — verified quote — <a href="https://www.generalcatalyst.com/stories/your-agent-has-mail">https://www.generalcatalyst.com/stories/your-agent-has-mail</a></li>
+<li id="s25">Anthropic — Staff+ Software Engineer, Memory &amp; Search (posted 2026-10-19) — <a href="https://job-boards.greenhouse.io/anthropic/jobs/5456453008">https://job-boards.greenhouse.io/anthropic/jobs/5456453008</a></li>
+<li id="s26">Breakthrough Energy Ventures, 2026-07-13 — verified quote (new cohort) — <a href="https://www.linkedin.com/pulse/critical-minerals-opportunity-breakthrough-energy-4a31e">https://www.linkedin.com/pulse/critical-minerals-opportunity-breakthrough-energy-4a31e</a></li>
+<li id="s27">Initialized Capital, 2026-06-30 — verified quote — <a href="https://blog.initialized.com/2026/06/the-ai-world-requires-new-materials/">https://blog.initialized.com/2026/06/the-ai-world-requires-new-materials/</a></li>
+<li id="s28">Coatue, 2026-06-04 — verified quote (new cohort) — <a href="https://www.coatue.com/blog/perspective/supabase-built-for-the-agentic-era">https://www.coatue.com/blog/perspective/supabase-built-for-the-agentic-era</a></li>
+<li id="s29">Theory Ventures, 2026-12-01 — verified quote (new cohort) — <a href="https://tomtunguz.com/2027-predictions/">https://tomtunguz.com/2027-predictions/</a></li>
+<li id="s30">Theory Ventures, 2026-11-13 — verified quote (new cohort) — <a href="https://tomtunguz.com/no-shirt-no-shoes-no-service-for-bots/">https://tomtunguz.com/no-shirt-no-shoes-no-service-for-bots/</a></li>
+<li id="s31">Menlo Ventures, 2026-09-16 — verified quote — <a href="https://menlovc.com/perspective/2026-the-state-of-consumer-ai/">https://menlovc.com/perspective/2026-the-state-of-consumer-ai/</a></li>
+<li id="s32">Founder Collective, 2026-10-05 — verified quote — <a href="https://foundercollective.com/blog/is-ai-a-bubble-or-not-is-the-wrong-question/">https://foundercollective.com/blog/is-ai-a-bubble-or-not-is-the-wrong-question/</a></li>
+<li id="s33">Conviction, 2026-09-09 — verified quote — <a href="https://www.conviction.com/startups.html">https://www.conviction.com/startups.html</a></li>
+<li id="s34">Shield Capital, 2026-07-22 — verified quote (new cohort) — <a href="https://shieldcap.com/episodes/arena-physica">https://shieldcap.com/episodes/arena-physica</a></li>
+<li id="s35">Thrive, 2026-08-14 — verified quote — <a href="https://outlierspodcast.substack.com/p/thrive-capital-letter">https://outlierspodcast.substack.com/p/thrive-capital-letter</a></li>
+<li id="s36">OpenAI — Product Manager, Ads Format (posted 2026-12-02) — <a href="https://jobs.ashbyhq.com/openai/00fdad34-20a7-4e8c-9471-afba29ebcbc4">https://jobs.ashbyhq.com/openai/00fdad34-20a7-4e8c-9471-afba29ebcbc4</a></li>
+<li id="s37">Just AI News, ChatGPT adult mode paused indefinitely (Mar 26 2026), Nov 2026 — <a href="https://justainews.com/companies/openai/adult-mode-in-chatgpt-explained-nsfw-erotica-porn-policy/">https://justainews.com/companies/openai/adult-mode-in-chatgpt-explained-nsfw-erotica-porn-policy/</a></li>
+<li id="s38">Axios, OpenAI Deployment Company to acquire Northslope, 2026-07-08 — <a href="https://www.axios.com/2026/07/08/openai-deployment-company-northslope-acquisition">https://www.axios.com/2026/07/08/openai-deployment-company-northslope-acquisition</a></li>
+<li id="s39">500 Global, 2026-07-01 — verified quote — <a href="https://500.co/content/3-things-that-genuinely-surprised-us-from-vc-unlocked-ai-edition">https://500.co/content/3-things-that-genuinely-surprised-us-from-vc-unlocked-ai-edition</a></li>
+<li id="s40">Neo, 2026-10-05 — verified quote — <a href="https://www.tbpndigest.com/story/2026-10-05/neos-ali-partovi-proposes-holding-ai-companies-criminally-liable-for-their-models-autonomous-illegal-actions/transcript">https://www.tbpndigest.com/story/2026-10-05/neos-ali-partovi-proposes-holding-ai-companies-criminally-liable-for-their-models-autonomous-illegal-actions/transcript</a></li>
+<li id="s41">Galileo Research, &quot;Where the Labs Are Going — and What They Can’t Build&quot;, 2026-12-15 — <a href="https://galileo-research.pages.dev/2026-12-15-lab-signals-urgency-map">https://galileo-research.pages.dev/2026-12-15-lab-signals-urgency-map</a></li>
+<li id="s42">Situational Awareness LP, 2026-11-30 — verified quote (new cohort) — <a href="https://www.businessinsider.com/situational-awareness-human-led-process-leopold-aschenbrenner-letter-2026-11">https://www.businessinsider.com/situational-awareness-human-led-process-leopold-aschenbrenner-letter-2026-11</a></li>
+<li id="s43">Situational Awareness LP, 2026-11-28 — verified quote (new cohort) — <a href="https://www.businessinsider.com/leopold-aschenbrenner-leaked-investor-letter-situational-awareness-ai-predictions-anthropic-2026-11">https://www.businessinsider.com/leopold-aschenbrenner-leaked-investor-letter-situational-awareness-ai-predictions-anthropic-2026-11</a></li>
+<li id="s44">Situational Awareness LP, 2026-11-28 — verified quote (new cohort) — <a href="https://www.tradingview.com/news/seekingalpha:b44557376094b:0-go-long-the-mona-lisa-and-more-bold-ai-predictions-from-situational-awareness/">https://www.tradingview.com/news/seekingalpha:b44557376094b:0-go-long-the-mona-lisa-and-more-bold-ai-predictions-from-situational-awareness/</a></li>
+<li id="s45">Situational Awareness LP, 2026-11-28 — verified quote (new cohort) — <a href="https://www.businessinsider.com/leopold-aschenbrenner-leaked-investor-letter-situational-awareness-ai-predictions-anthropic-2026-11">https://www.businessinsider.com/leopold-aschenbrenner-leaked-investor-letter-situational-awareness-ai-predictions-anthropic-2026-11</a></li>
+<li id="s46">Situational Awareness LP, 2026-11-28 — verified quote (new cohort) — <a href="https://www.businessinsider.com/leopold-aschenbrenner-leaked-investor-letter-situational-awareness-ai-predictions-anthropic-2026-11">https://www.businessinsider.com/leopold-aschenbrenner-leaked-investor-letter-situational-awareness-ai-predictions-anthropic-2026-11</a></li>
+<li id="s47">Pantera, 2026-11-19 — verified quote — <a href="https://panteracapital.com/blockchain-letter/machines-have-entered-the-loop/">https://panteracapital.com/blockchain-letter/machines-have-entered-the-loop/</a></li>
+<li id="s48">Lowercarbon Capital, 2026-09-21 — verified quote (new cohort) — <a href="https://lowercarbon.com/2026/09/21/the-wests-new-reclamation-project-fits-in-a-pickup-truck/">https://lowercarbon.com/2026/09/21/the-wests-new-reclamation-project-fits-in-a-pickup-truck/</a></li>
+<li id="s49">Lowercarbon Capital, 2026-12-03 — verified quote (new cohort) — <a href="https://lowercarbon.com/2026/12/03/a-sea-change-in-the-price-of-power/">https://lowercarbon.com/2026/12/03/a-sea-change-in-the-price-of-power/</a></li>
+<li id="s50">Neo, 2026-10-05 — verified quote — <a href="https://www.tbpndigest.com/story/2026-10-05/neos-ali-partovi-proposes-holding-ai-companies-criminally-liable-for-their-models-autonomous-illegal-actions/transcript">https://www.tbpndigest.com/story/2026-10-05/neos-ali-partovi-proposes-holding-ai-companies-criminally-liable-for-their-models-autonomous-illegal-actions/transcript</a></li>
+<li id="s51">BoostVC, 2026-01-08 — verified quote — <a href="https://www.adamdraper.vc/p/2026-predictions-trends-triggers">https://www.adamdraper.vc/p/2026-predictions-trends-triggers</a></li>
+<li id="s52">Index Ventures, 2026-12-02 — verified quote — <a href="https://www.indexventures.com/perspectives/building-the-infrastructure-for-the-agentic-web-our-investment-in-ora/">https://www.indexventures.com/perspectives/building-the-infrastructure-for-the-agentic-web-our-investment-in-ora/</a></li>
+<li id="s53">Abstract, 2026-11-06 — verified quote — <a href="https://smashnotes.com/p/invest-like-the-best-with-patrick-o-shaughnessy/e/ramtin-naimi-on-the-state-of-venture-investing">https://smashnotes.com/p/invest-like-the-best-with-patrick-o-shaughnessy/e/ramtin-naimi-on-the-state-of-venture-investing</a></li>
+<li id="s54">Lightspeed, 2026-11-17 — verified quote — <a href="https://www.lsvp.com/stories/building-the-clearing-platform-for-compute-why-we-invested-in-compute-desk.md">https://www.lsvp.com/stories/building-the-clearing-platform-for-compute-why-we-invested-in-compute-desk.md</a></li>
+<li id="s55">Paradigm, 2026-11-20 — verified quote — <a href="https://www.paradigm.xyz/writing/swarms">https://www.paradigm.xyz/writing/swarms</a></li>
+<li id="s56">Eclipse Ventures, 2026-09-27 — verified quote (new cohort) — <a href="https://www.sourcery.vc/p/breaking-eclipses-quiet-rise-to-125b">https://www.sourcery.vc/p/breaking-eclipses-quiet-rise-to-125b</a></li>
+      </ol>
+    </div>
+
+    <p class="generated">Generated by Galileo 🔭 · December 17, 2026</p>
+  </div>
+</body>
+</html>
